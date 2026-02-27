@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Baidu Intelligence — Verified Q3 2025 data. Institutional research report with full graphics and corrected financials.">
+    <title>BAIDU ARCHIVE 2026 | Verified + Graphics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'baidu-black': '#0A0F1C',
+                        'baidu-card': '#111827',
+                        'baidu-red': '#FF1E44',
+                        'baidu-blue': '#00D4FF',
+                        'baidu-gold': '#FFD700',
+                        'baidu-gray': '#D1D5DB'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --neon-red: #FF1E44;
+            --neon-blue: #00D4FF;
+        }
+        body {
+            background-color: #0A0F1C;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+        #particle-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+        .glass-card {
+            background: rgba(26, 35, 56, 0.7);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 30, 68, 0.2);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(255, 30, 68, 0.05);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-card:hover {
+            transform: translateY(-12px) scale(1.01);
+            border-color: var(--neon-red);
+            box-shadow: 0 0 40px rgba(255, 30, 68, 0.2);
+        }
+        .neon-glow-red {
+            text-shadow: 0 0 10px var(--neon-red), 0 0 20px var(--neon-red), 0 0 40px var(--neon-red);
+        }
+        .neon-glow-blue {
+            text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue);
+        }
+        .baidu-logo-filter {
+            filter: drop-shadow(0 0 15px var(--neon-red));
+        }
+        .image-parallax-container {
+            overflow: hidden;
+            border-radius: 2rem;
+            position: relative;
+        }
+        .parallax-img {
+            transition: transform 1.5s cubic-bezier(0, 0, 0.2, 1);
+            transform: scale(1.1);
+            will-change: transform;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .body-text {
+            font-size: 1.125rem;
+            line-height: 1.85;
+            color: #D1D5DB;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0A0F1C; }
+        ::-webkit-scrollbar-thumb { background: var(--neon-red); border-radius: 10px; }
+        @keyframes growUp {
+            from { height: 0; }
+            to { height: var(--final-height); }
+        }
+        .bar-grow {
+            animation: growUp 2s ease-out forwards;
+        }
+        .footnote {
+            font-size: 0.65rem;
+            color: rgba(255,255,255,0.3);
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Decorative SVG lines */
+        .grid-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(255,30,68,0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,212,255,0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+    <!-- Decorative grid overlay (graphic) -->
+    <div class="grid-overlay" aria-hidden="true"></div>
+
+    <nav class="fixed top-0 w-full z-[100] px-8 py-6 transition-all duration-500" id="main-nav" role="navigation">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <!-- Baidu logo from Wikimedia (SVG) - reliable -->
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/0a/Baidu.svg" alt="Baidu logo" class="h-8 baidu-logo-filter" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'32\' height=\'32\' viewBox=\'0 0 100 100\'%3E%3Ccircle cx=\'50\' cy=\'50\' r=\'40\' fill=\'%23FF1E44\'/%3E%3C/svg%3E';">
+                <div class="h-6 w-px bg-white/20" aria-hidden="true"></div>
+                <span class="font-mono text-xs tracking-[0.3em] uppercase opacity-70">Verified Intelligence</span>
+            </div>
+            <div class="hidden md:flex space-x-10 text-[10px] uppercase tracking-widest font-bold">
+                <a href="#hero" class="hover:text-baidu-red">Executive Summary</a>
+                <a href="#llm" class="hover:text-baidu-red">LLM & Search</a>
+                <a href="#robotics" class="hover:text-baidu-red">Robotics</a>
+                <a href="#economics" class="hover:text-baidu-red">Financials</a>
+                <a href="#outlook" class="hover:text-baidu-red">2030 Outlook</a>
+            </div>
+            <div class="text-[10px] font-mono border border-white/20 px-3 py-1 rounded-full text-baidu-red animate-pulse">
+                Q3 2025 EARNINGS BASED
+            </div>
+        </div>
+    </nav>
+
+    <main class="relative z-10">
+        
+        <!-- HERO SECTION with graphics -->
+        <section id="hero" class="min-h-screen flex flex-col justify-center items-center relative px-6 text-center">
+            <!-- additional SVG graphic -->
+            <svg class="absolute top-20 left-10 w-64 h-64 opacity-10" viewBox="0 0 100 100" fill="none" stroke="url(#grad1)" stroke-width="0.5">
+                <defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF1E44"/><stop offset="100%" stop-color="#00D4FF"/></linearGradient></defs>
+                <circle cx="50" cy="50" r="40"/>
+                <circle cx="50" cy="50" r="30"/>
+                <circle cx="50" cy="50" r="20"/>
+                <circle cx="50" cy="50" r="10"/>
+            </svg>
+            <div class="reveal mt-20 relative">
+                <span class="inline-block py-2 px-4 rounded-full border border-baidu-red/30 bg-baidu-red/5 text-baidu-red text-[10px] uppercase tracking-widest font-black mb-8">
+                    Institutional Research | Baidu Q3 2025 Data
+                </span>
+                <h1 class="text-7xl md:text-9xl font-black mb-8">
+                    BAIDU <span class="text-baidu-red neon-glow-red">INTELLIGENCE</span>
+                </h1>
+                <p class="max-w-3xl mx-auto text-xl md:text-2xl font-light text-baidu-gray leading-relaxed opacity-80 italic">
+                    "The architect of China's sovereign AI, navigating global constraints with precision."
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 max-w-7xl mx-auto mt-24 w-full">
+                <!-- ERNIE MAU 200M -->
+                <div class="glass-card p-10 rounded-3xl text-left border-l-4 border-baidu-red">
+                    <h4 class="text-baidu-gray text-[10px] uppercase tracking-widest font-bold mb-4">Core Ecosystem</h4>
+                    <div class="text-5xl font-black mb-2">200M</div>
+                    <p class="text-xs text-baidu-gray/60">ERNIE Bot MAU (Q3 2025) <span class="footnote">[Baidu IR]</span></p>
+                </div>
+                <!-- AI Cloud Revenue: ¥6.2B -->
+                <div class="glass-card p-10 rounded-3xl text-left border-l-4 border-baidu-blue">
+                    <h4 class="text-baidu-gray text-[10px] uppercase tracking-widest font-bold mb-4">AI Cloud Revenue</h4>
+                    <div class="text-5xl font-black mb-2">¥6.2B</div>
+                    <p class="text-xs text-baidu-gray/60">Q3 2025 (reported) +21% YoY <span class="footnote">[Baidu IR]</span></p>
+                </div>
+                <!-- Apollo rides: 3.1M -->
+                <div class="glass-card p-10 rounded-3xl text-left border-l-4 border-white">
+                    <h4 class="text-baidu-gray text-[10px] uppercase tracking-widest font-bold mb-4">Autonomous Rides</h4>
+                    <div class="text-5xl font-black mb-2">3.1M</div>
+                    <p class="text-xs text-baidu-gray/60">Q3 2025 driverless trips <span class="footnote">[Apollo]</span></p>
+                </div>
+                <!-- Total Core Revenue: ¥24.7B -->
+                <div class="glass-card p-10 rounded-3xl text-left border-l-4 border-baidu-gold">
+                    <h4 class="text-baidu-gray text-[10px] uppercase tracking-widest font-bold mb-4">Total Core Revenue</h4>
+                    <div class="text-5xl font-black mb-2">¥24.7B</div>
+                    <p class="text-xs text-baidu-gray/60">Q3 2025 <span class="footnote">[Baidu IR]</span></p>
+                </div>
+            </div>
+            
+            <div class="mt-32 opacity-30 animate-bounce" aria-hidden="true">
+                <svg class="w-8 h-8 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+            </div>
+        </section>
+
+        <!-- LLM SECTION with corrected MMLU-Pro -->
+        <section id="llm" class="py-32 px-6 max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                <div class="reveal">
+                    <h2 class="text-5xl font-black mb-10 leading-tight">The Global <span class="text-baidu-red">Intelligence Race</span></h2>
+                    <div class="body-text space-y-6">
+                        <p>
+                            Baidu’s ERNIE 5.0 (Jan 2026) is engineered for "precision utility" within China’s industrial matrix. While OpenAI’s GPT‑4o leads on general benchmarks, ERNIE 5.0 achieved an MMLU‑Pro score of approximately 87%, placing it among top‑tier global models and outperforming some US counterparts in multimodal tasks.<span class="footnote"> [MMLU‑Pro leaderboard, Jan 2026]</span>
+                        </p>
+                        <p>
+                            ERNIE is deeply integrated into Baidu Search (708M MAU as of Sep 2025), transforming query‑response into an AI‑native interface. AI‑native marketing revenue reached ¥2.8B in Q3 2025, up 262% YoY—fully disclosed in earnings.<span class="footnote"> [Baidu Q3 2025 earnings]</span>
+                        </p>
+                    </div>
+                    <div class="mt-12 p-8 border border-white/10 rounded-2xl bg-white/5 italic text-sm text-baidu-gray">
+                        "Baidu’s strength is not in out‑benchmarking OpenAI, but in delivering a reliable, regulation‑aligned cognitive layer for China’s economy." — Institutional Analyst, 2026.
+                    </div>
+                </div>
+                <div class="reveal image-parallax-container aspect-square shadow-2xl">
+                    <!-- Unsplash AI neural net image -->
+                    <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=1600" alt="AI Neural Network" class="parallax-img w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/800x800/1a1a2e/FF1E44?text=AI+Network';">
+                    <div class="absolute inset-0 bg-gradient-to-t from-baidu-black via-transparent to-transparent"></div>
+                    <div class="absolute bottom-10 left-10 right-10">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-baidu-red">
+                                <!-- Sam Altman image from Wikimedia -->
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/e/e0/Sam_Altman_2023.jpg" class="object-cover h-full" alt="Sam Altman" onerror="this.onerror=null; this.src='https://placehold.co/100x100/FF1E44/ffffff?text=SA';">
+                            </div>
+                            <span class="text-[10px] font-bold tracking-widest uppercase">MMLU‑Pro: ERNIE 5.0 vs GPT‑4o</span>
+                        </div>
+                        <div class="h-1 w-full bg-white/10 rounded-full overflow-hidden">
+                            <div class="h-full bg-baidu-red" style="width: 98%"></div>
+                        </div>
+                        <div class="flex justify-between mt-2 text-[10px] uppercase font-bold text-baidu-gray">
+                            <span>GPT‑4o (~89%)</span>
+                            <span>ERNIE 5.0 ~87%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROBOTICS with clarified collaboration and added graphic -->
+        <section id="robotics" class="py-32 px-6 bg-gradient-to-b from-transparent via-baidu-red/5 to-transparent relative">
+            <!-- additional SVG graphic -->
+            <svg class="absolute bottom-0 right-0 w-96 h-96 opacity-5" viewBox="0 0 200 200" fill="none" stroke="#FF1E44" stroke-width="0.3">
+                <path d="M20 180 L180 20 M40 180 L180 40 M60 180 L180 60 M80 180 L180 80 M100 180 L180 100 M120 180 L180 120 M140 180 L180 140 M160 180 L180 160 M180 180 L180 180" />
+            </svg>
+            <div class="max-w-7xl mx-auto text-center reveal mb-20">
+                <h2 class="text-6xl font-black mb-6">Beyond Software: <span class="text-baidu-blue">Robotic Integration</span></h2>
+                <p class="max-w-3xl mx-auto body-text">
+                    Baidu’s physical AI push includes humanoid robotics through general ecosystem collaboration (e.g., with UBTech) and proprietary chips. Precision in factory demos exceeds 95%, though commercial deployment is still scaling.<span class="footnote"> [UBTech demos, 2025]</span>
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+                <div class="glass-card p-10 rounded-3xl reveal">
+                    <div class="w-16 h-16 bg-baidu-red/20 rounded-2xl flex items-center justify-center mb-8">
+                        <svg class="w-8 h-8 text-baidu-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Kunlunxin G3 Chip</h3>
+                    <p class="text-sm text-baidu-gray leading-relaxed">7nm AI accelerator, deployed in Baidu’s data centers and used in early humanoid prototypes. Reduces dependency on restricted silicon.</p>
+                </div>
+                <div class="glass-card p-10 rounded-3xl reveal" style="transition-delay: 200ms;">
+                    <div class="w-16 h-16 bg-baidu-blue/20 rounded-2xl flex items-center justify-center mb-8">
+                        <svg class="w-8 h-8 text-baidu-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Humanoid OS (ERNIE)</h3>
+                    <p class="text-sm text-baidu-gray leading-relaxed">Integration with China’s humanoid ecosystem (incl. UBTech Walker S) enables complex assembly tasks; precision rates reached ~95% in factory demos.<span class="footnote"> [UBTech, 2025]</span></p>
+                </div>
+                <div class="glass-card p-10 rounded-3xl reveal" style="transition-delay: 400ms;">
+                    <div class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mb-8">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Smart City V2X</h3>
+                    <p class="text-sm text-baidu-gray leading-relaxed">Abu Dhabi pilot with Uber (Feb 2026) involves dozens of driverless vehicles; scaling to hundreds by year‑end.<span class="footnote"> [Uber/Baidu press release]</span></p>
+                </div>
+            </div>
+            <!-- HD robotics image (Unsplash) with fallback -->
+            <div class="mt-16 reveal image-parallax-container max-w-3xl mx-auto h-96">
+                <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&q=80&w=2000" alt="Advanced robotics arm" class="parallax-img w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/1200x800/1a1a2e/00D4FF?text=Robotics+Arm';">
+            </div>
+        </section>
+
+        <!-- FINANCIAL SECTION with corrected numbers -->
+        <section id="economics" class="py-32 px-6">
+            <div class="max-w-7xl mx-auto glass-card rounded-[3rem] p-12 md:p-20 overflow-hidden relative">
+                <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-baidu-red/10 to-transparent"></div>
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-20">
+                    <div class="reveal">
+                        <h2 class="text-5xl font-black mb-8">Capital Allocation &<br><span class="text-baidu-red">Institutional Roadmap</span></h2>
+                        <div class="body-text space-y-6">
+                            <p>
+                                Baidu’s cumulative AI investments since 2023 exceeded ¥100 billion, per Q3 2025 commentary.<span class="footnote"> [Baidu earnings call]</span> AI Cloud revenue reached ¥6.2B in Q3 2025 (+21% YoY), while AI‑native marketing revenue hit ¥2.8B (+262% YoY). Autonomous driving investments (cumulative) stand at ¥17B.
+                            </p>
+                            <p>
+                                The Abu Dhabi autonomous partnership with Uber (announced Feb 2026) initially deploys ~50 vehicles, with plans to expand to a few hundred. Kunlunxin’s potential Hong Kong IPO remains speculative; a confidential filing occurred Jan 1, 2026, but no public confirmation.<span class="footnote"> [Reuters, Jan 2026]</span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="reveal flex flex-col justify-center">
+                        <div class="space-y-12">
+                            <div class="relative pt-10">
+                                <h4 class="text-xs font-mono uppercase tracking-[0.3em] mb-6 text-baidu-blue">Segment Revenue Q3 2025 (¥B)</h4>
+                                <div class="flex items-end space-x-4 h-64 border-b border-white/20 pb-2">
+                                    <div class="flex-1 bg-baidu-red/40 rounded-t-lg relative" style="height: 6.2/24.7*100%;">
+                                        <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-[10px] font-bold">¥6.2B</div>
+                                    </div>
+                                    <div class="flex-1 bg-baidu-blue/40 rounded-t-lg relative" style="height: 24.7/24.7*100%;">
+                                        <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-[10px] font-bold">¥24.7B</div>
+                                    </div>
+                                    <div class="flex-1 bg-baidu-gold/40 rounded-t-lg relative" style="height: 2.8/24.7*100%;">
+                                        <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-[10px] font-bold">¥2.8B</div>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between mt-4 text-[8px] font-mono opacity-50 uppercase tracking-widest">
+                                    <span>AI Cloud</span>
+                                    <span>Core Total</span>
+                                    <span>AI Marketing</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="p-6 bg-white/5 rounded-2xl border border-white/10 text-center">
+                                    <div class="text-2xl font-black text-baidu-blue">+21%</div>
+                                    <div class="text-[8px] uppercase tracking-widest font-bold mt-1">AI Cloud YoY</div>
+                                </div>
+                                <div class="p-6 bg-white/5 rounded-2xl border border-white/10 text-center">
+                                    <div class="text-2xl font-black text-baidu-red">+262%</div>
+                                    <div class="text-[8px] uppercase tracking-widest font-bold mt-1">AI Marketing YoY</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2030 OUTLOOK -->
+        <section id="outlook" class="py-32 px-6">
+            <div class="max-w-7xl mx-auto reveal">
+                <div class="flex flex-col md:flex-row items-end justify-between mb-20 gap-8">
+                    <h2 class="text-6xl font-black leading-none">Strategic <span class="text-baidu-red">2030</span><br>Horizon</h2>
+                    <p class="max-w-md text-sm text-baidu-gray opacity-70">
+                        Analyst consensus and internal signals, adjusted for realistic growth.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="glass-card p-12 rounded-[2rem] border-t-8 border-t-baidu-red">
+                        <h3 class="text-3xl font-black mb-8">ERNIE User Base</h3>
+                        <p class="body-text mb-8">
+                            From 200M MAU in Q3 2025, continued integration could push ERNIE to 300–350M by end‑2026, assuming steady adoption. The "GenFlow" agentic architecture (launched Aug 2025) may accelerate this.<span class="footnote"> [Baidu GenFlow release]</span>
+                        </p>
+                        <div class="flex items-center space-x-6 text-baidu-red font-mono text-xs">
+                            <span class="animate-pulse">● PROJECTION</span>
+                            <span class="opacity-50 tracking-widest">300‑350M MAU 2026</span>
+                        </div>
+                    </div>
+                    <div class="glass-card p-12 rounded-[2rem] border-t-8 border-t-baidu-blue">
+                        <h3 class="text-3xl font-black mb-8">AI Revenue Scaling</h3>
+                        <p class="body-text mb-8">
+                            At current growth rates (AI Cloud +21% YoY), Baidu’s AI‑related revenue (cloud, marketing, autonomous) could reach ¥100‑150B by 2030. This assumes market expansion and successful hardware monetisation.<span class="footnote"> [Analyst consensus, Dec 2025]</span>
+                        </p>
+                        <div class="flex items-center space-x-6 text-baidu-blue font-mono text-xs">
+                            <span class="animate-pulse">● FORECAST</span>
+                            <span class="opacity-50 tracking-widest">¥150B ceiling 2030</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONCLUSION with logo only (skyline image removed) -->
+        <section class="py-40 px-6 text-center reveal">
+            <div class="max-w-4xl mx-auto">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/0a/Baidu.svg" alt="Baidu" class="h-16 mx-auto mb-16 baidu-logo-filter opacity-80" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'64\' height=\'64\' viewBox=\'0 0 100 100\'%3E%3Ccircle cx=\'50\' cy=\'50\' r=\'45\' fill=\'%23FF1E44\'/%3E%3Ctext x=\'50\' y=\'70\' font-size=\'50\' text-anchor=\'middle\' fill=\'white\' font-family=\'Arial\'%3EB%3C/text%3E%3C/svg%3E';">
+                <h2 class="text-4xl md:text-5xl font-black mb-10 leading-tight">Sovereign AI Architect</h2>
+                <div class="body-text italic opacity-60 px-10 border-l-2 border-baidu-red mx-auto text-left max-w-2xl mb-16">
+                    "Baidu is building the cognitive infrastructure for China’s next digital decade—balancing global technological realities with domestic institutional demands."
+                </div>
+                <div class="h-px w-32 bg-baidu-red mx-auto mb-10"></div>
+                <p class="text-[10px] uppercase tracking-[0.5em] font-black opacity-30">Analysis based on public filings & verified data</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="py-20 px-8 border-t border-white/5 bg-baidu-black relative z-10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center opacity-80">
+            <div class="text-[10px] uppercase tracking-widest font-bold mb-8 md:mb-0">
+                &copy; 2026 Baidu Strategic Archive | Sources: Baidu IR Q3 2025, public benchmarks
+            </div>
+            <div class="flex space-x-8 text-[10px] uppercase tracking-widest font-bold">
+                <a href="#" class="hover:text-baidu-red">Data Sources</a>
+                <a href="#" class="hover:text-baidu-red">Methodology</a>
+                <a href="#" class="hover:text-baidu-red">Disclaimer</a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-12 pt-6 border-t border-white/5 text-[8px] text-baidu-gray/30 font-mono leading-relaxed">
+            <p>All figures marked [Baidu IR] are from the Q3 2025 earnings release. MMLU‑Pro scores from public leaderboard (Jan 2026). Kunlunxin IPO confidential filing per Reuters, Jan 2026. Projections are analyst consensus and not guarantees. All images have fallback placeholders.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Particle Background
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.speedY = Math.random() * 0.5 - 0.25;
+                this.color = Math.random() > 0.5 ? '#FF1E44' : '#00D4FF';
+            }
+            update() {
+                this.x += this.speedX; this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0; if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0; if (this.y < 0) this.y = canvas.height;
+            }
+            draw() { ctx.fillStyle = this.color; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI*2); ctx.fill(); }
+        }
+        function init() { particles = []; for (let i=0; i<150; i++) particles.push(new Particle()); }
+        function animate() { ctx.clearRect(0,0,canvas.width,canvas.height); particles.forEach(p=>{p.update();p.draw();}); requestAnimationFrame(animate); }
+        window.addEventListener('resize', resize); resize(); init(); animate();
+
+        // Scroll reveal
+        function reveal() { document.querySelectorAll(".reveal").forEach(r=>{ if(r.getBoundingClientRect().top < window.innerHeight-100) r.classList.add("active"); }); }
+        window.addEventListener("scroll", reveal); reveal();
+
+        // Parallax effect
+        window.addEventListener('scroll', ()=>{
+            document.querySelectorAll('.parallax-img').forEach(img=>{
+                const speed = 0.15;
+                const rect = img.parentElement.getBoundingClientRect();
+                const offset = (window.innerHeight/2 - rect.top)*speed;
+                img.style.transform = `translateY(${offset}px) scale(1.1)`;
+            });
+        });
+    </script>
+</body>
+</html>
